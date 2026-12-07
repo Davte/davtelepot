@@ -560,14 +560,18 @@ async def _message_info_command(bot: Bot, update: dict, language: str):
         selected_update = update['reply_to_message']
     else:
         selected_update = update
+    chat_id = bot.get_chat_id(update)
+    reply_to_message_id = None
+    if chat_id == update['chat']['id']:
+        reply_to_message_id = selected_update['message_id']
     await bot.send_message(
         text=bot.get_message(
             'useful_tools', 'info_command', 'result',
             language=language,
             info=json.dumps(selected_update, indent=2)
         ),
-        update=update,
-        reply_to_message_id=selected_update['message_id'],
+        chat_id=chat_id,
+        reply_to_message_id=reply_to_message_id
     )
     if selected_update != update:
         try:
